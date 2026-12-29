@@ -1,5 +1,5 @@
 ### A Pluto.jl notebook ###
-# v0.20.27
+# v1.1.2
 
 #> [frontmatter]
 #> license_url = "https://github.com/JuliaPluto/featured/blob/2a6a9664e5428b37abe4957c1dca0994f4a8b7fd/LICENSES/Unlicense"
@@ -439,9 +439,12 @@ md"You can use a `Clock` to drive an animation! Or use it to repeat the same com
 # ╔═╡ 9f20014a-7c1b-4168-adb7-2da143d85152
 
 
+# ╔═╡ 2519b76d-d015-4639-84d0-624fabe53040
+md"# Input display"
+
 # ╔═╡ e861de69-a951-4072-aa57-e46879176009
 md"""
-# Show variable name with `@bindname`
+## Show variable name with `@bindname`
 You can use the macro `@bindname` instead of `@bind` to display the variable name before the bond:
 """
 
@@ -472,6 +475,30 @@ test2
 
 # ╔═╡ 32e41ac2-cc51-11ea-3358-bbead9c68123
 
+
+# ╔═╡ ea380b60-c40e-4db2-8f6b-6e74f4603261
+md"""
+## Interpolate UI elements into Markdown
+If custom text is needed around user input, one or more `@bind` calls can be interpolated into a markdown cell. This functionality was shown above with `Scrubbable`, but it can be used with any input element.
+"""
+
+# ╔═╡ 8ff585bc-73b5-433f-a450-a0dfcec2e489
+md"""
+There are $(@bind num_rabbits NumberField(0:10, default=3)) rabbits
+in the $(@bind rabbit_location Select(["meadow", "forest"])).
+
+Would you like to see them? $(@bind want_to_see CheckBox(true))
+"""
+
+# ╔═╡ 19ee080b-3814-47de-98b5-ce72375e0527
+let emoji_map = Dict(
+	"meadow" => join(rand(['🌼','🌻','🌷','🌹','🌺'], num_rabbits)),
+	"forest" => join(rand(['🌲','🌳','🪾'], num_rabbits)),
+)
+	if want_to_see
+		Text(emoji_map[rabbit_location] * "\n" * repeat('🐰', num_rabbits))
+	end
+end
 
 # ╔═╡ 7da30d97-b28a-4eb9-a2ef-fad599b549d1
 md"""
@@ -867,6 +894,9 @@ space
 # ╔═╡ f69a5d5e-c765-11ea-3fa0-230c6c619730
 space
 
+# ╔═╡ a914aaef-3e9b-4137-b5bb-08eaa9ba174a
+space
+
 # ╔═╡ 0b66c781-ecf2-445e-b2aa-82cb13371e46
 space
 
@@ -979,7 +1009,7 @@ PlutoUI = "~0.7.81"
 PLUTO_MANIFEST_TOML_CONTENTS = """
 # This file is machine-generated - editing it directly is not advised
 
-julia_version = "1.12.5"
+julia_version = "1.12.7"
 manifest_format = "2.0"
 project_hash = "9dca797abad3e653e009eee1e016cfcf0237d776"
 
@@ -1013,7 +1043,7 @@ weakdeps = ["StyledStrings"]
 [[deps.CompilerSupportLibraries_jll]]
 deps = ["Artifacts", "Libdl"]
 uuid = "e66e0078-7015-5450-92f7-15fbd957f2ae"
-version = "1.3.0+1"
+version = "1.3.1+2"
 
 [[deps.Dates]]
 deps = ["Printf"]
@@ -1117,7 +1147,7 @@ version = "0.3.29+0"
 [[deps.OpenSSL_jll]]
 deps = ["Artifacts", "Libdl"]
 uuid = "458c3c95-2e84-50aa-8efc-19380b2a3a95"
-version = "3.5.4+0"
+version = "3.5.6+0"
 
 [[deps.PlutoUI]]
 deps = ["AbstractPlutoDingetjes", "Base64", "ColorTypes", "Dates", "Downloads", "FixedPointNumbers", "Hyperscript", "HypertextLiteral", "IOCapture", "InteractiveUtils", "Logging", "MIMEs", "Markdown", "Random", "Reexport", "URIs", "UUIDs"]
@@ -1326,6 +1356,7 @@ version = "1.64.0+1"
 # ╟─343d7118-cc51-11ea-387a-fb22d8c73506
 # ╟─34543b76-28d8-48a4-a8ac-3847f73e01ab
 # ╟─9f20014a-7c1b-4168-adb7-2da143d85152
+# ╟─2519b76d-d015-4639-84d0-624fabe53040
 # ╟─e861de69-a951-4072-aa57-e46879176009
 # ╟─bcd30c48-e77d-4d07-a6c9-e61c04dd389c
 # ╠═b3e2443d-dcb0-4423-ae0f-bba3b1dce585
@@ -1335,6 +1366,10 @@ version = "1.64.0+1"
 # ╠═7b3999ab-8a9f-4d51-849a-debd9b23c404
 # ╟─21347c66-ad0f-46db-a7dd-d9ef7a22c61b
 # ╟─32e41ac2-cc51-11ea-3358-bbead9c68123
+# ╟─ea380b60-c40e-4db2-8f6b-6e74f4603261
+# ╠═8ff585bc-73b5-433f-a450-a0dfcec2e489
+# ╟─19ee080b-3814-47de-98b5-ce72375e0527
+# ╟─a914aaef-3e9b-4137-b5bb-08eaa9ba174a
 # ╟─7da30d97-b28a-4eb9-a2ef-fad599b549d1
 # ╟─170089cd-f366-4c0a-b58d-fe6e36049db7
 # ╠═b29215cb-8e7e-4382-822c-cdaa4c473ba1
